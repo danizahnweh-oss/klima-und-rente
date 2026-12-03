@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projekt Renten-Newsletter</title>
+<meta name="description" content="Arbeitsauftrag und Bewertungsraster für das Newsletter-Projekt zur Rentenreform 2026, Wirtschaft und Recht 11.">
+<meta name="theme-color" content="#17566a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f5f2;--paper:#fff;--ink:#1c1f1d;--ink-2:#4b514d;--line:#d7d8d1;--soft:#ecece7;--accent:#17566a;--accent-ink:#fff;--accent-soft:#d9eaef;
+  --font:"Barlow",system-ui,sans-serif;--display:"Barlow Semi Condensed","Barlow",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#121513;--paper:#1b1f1c;--ink:#e9ece9;--ink-2:#aab2ac;--line:#333a35;--soft:#242a26;--accent:#6cc0d6;--accent-ink:#06191f;--accent-soft:#163540}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.55}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;padding:8px max(16px,env(safe-area-inset-left));padding-top:calc(8px + env(safe-area-inset-top));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar a,.bar button{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 .92rem var(--font);text-decoration:none;cursor:pointer}
+.page{max-width:960px;margin:18px auto;background:var(--paper);padding:clamp(16px,4vw,40px);border:1px solid var(--line);border-radius:10px}
+@media (max-width:600px){.page{margin:0;border-radius:0;border-left:0;border-right:0}}
+h1,h2,h3{font-family:var(--display);line-height:1.12;margin:0 0 .45em}
+h1{font-size:clamp(1.9rem,6vw,2.7rem)}
+h2{font-size:clamp(1.35rem,4vw,1.75rem);margin-top:1.2em}
+h3{font-size:1.15rem}
+p{margin:0 0 .8em}
+.kicker{font-weight:600;color:var(--accent);margin-bottom:.3em}
+.box{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 14px;margin:12px 0}
+.bricks{list-style:none;counter-reset:b;padding:0;margin:0;display:grid;gap:8px}
+.bricks li{counter-increment:b;display:grid;grid-template-columns:34px 1fr;gap:10px;background:var(--soft);border-radius:8px;padding:10px 12px}
+.bricks li::before{content:counter(b);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700}
+.bricks b{display:block}
+.bricks small{display:block;color:var(--ink-2)}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;list-style:none;padding:0;margin:0}
+.phases li{border-top:3px solid var(--accent);background:var(--soft);border-radius:0 0 8px 8px;padding:8px 10px;font-size:.93rem}
+.phases b{display:block}
+.fill{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}
+.fill div{border-bottom:1px solid var(--ink-2);padding:18px 0 4px;font-size:.9rem;color:var(--ink-2)}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.88rem;line-height:1.35}
+th,td{border:1px solid var(--line);padding:7px 8px;vertical-align:top;text-align:left}
+thead th{background:var(--accent);color:var(--accent-ink);font-weight:600}
+td:first-child{font-weight:600;width:19%}
+td.be{text-align:center;width:6%;white-space:nowrap}
+.lvl{display:block;font-weight:700;color:var(--accent);font-size:.8rem}
+td.empty{width:7%}
+tr.sum td{font-weight:700;background:var(--soft)}
+.ind{display:inline-block;font-size:.72rem;font-weight:600;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-top:3px;color:var(--ink-2)}
+.note{font-size:.88rem;color:var(--ink-2)}
+.pb{break-before:page}
+ul{padding-left:1.2em;margin:.3em 0 .8em}
+li{margin:.2em 0}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
+a{color:var(--accent)}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;color:#000;font-size:10.5pt}
+  .bar{display:none}.page{border:0;margin:0;padding:0;max-width:none}
+  table{min-width:0;font-size:8.6pt}
+  thead th{background:#ddd;color:#000}
+  .box,.bricks li,.phases li{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="bar"><a href="./">← Zur Lernseite</a><span style="display:flex;gap:8px;flex-wrap:wrap"><a href="beispiel.html">Beispiel-Newsletter</a><button type="button" onclick="window.print()">Drucken / PDF</button></span></div>
+
+<main class="page">
+  <p class="kicker">Wirtschaft und Recht 11 · Kapitel 1.9 · Projekt</p>
+  <h1>Der Renten-Newsletter</h1>
+  <div class="box"><b>Ausgangslage:</b> Die Bundesregierung will das Rentensystem umbauen. Im November 2026 hat das Arbeitsministerium einen Gesetzentwurf vorgelegt, der das Rentenalter an die Lebenserwartung koppelt, die Frühverrentung erschwert, mehr Menschen in die Rentenversicherung einbezieht und in eine Kapitalrente einsteigt. Über den Entwurf wird jetzt entschieden. Betroffen seid vor allem ihr.</div>
+
+  <h2>Euer Auftrag</h2>
+  <p>Ihr arbeitet in Zweierteams als Redaktion. Ihr recherchiert den aktuellen Stand der Rentenreform, vertieft ein Ressort und gestaltet einen Newsletter, der Gleichaltrigen erklärt, was geplant ist, wer dafür und wer dagegen ist und wie die Reform zu beurteilen ist. Maßstab eures Urteils sind <b>Effizienz</b> und die Dimensionen der <b>sozialen Gerechtigkeit</b> (Bedarf, Leistung, Chancen, Generationen).</p>
+
+  <h3>Pflichtbausteine</h3>
+  <ol class="bricks">
+    <li><span><b>Leitartikel</b>Was ist geplant, was ist bereits beschlossen, wie geht es weiter? Nur belegte Fakten, Stand mit Datum.<small>eine Person</small></span></li>
+    <li><span><b>Erklärstück</b>Euer Ressort verständlich erklärt: Alltagsbeispiel, Fachbegriffe, Zusammenhänge.<small>die andere Person</small></span></li>
+    <li><span><b>Eigene Grafik</b>Aus echten Daten selbst erstellt, mit Quelle. Prognosen und Modellwerte klar von gemessenen Daten unterscheiden.<small>Team</small></span></li>
+    <li><span><b>Stimmen</b>Ein echtes Gespräch mit einer Person aus einer anderen Generation (mit Erlaubnis, Name abgekürzt) und die Positionen von zwei Interessengruppen mit Quelle.<small>Team</small></span></li>
+    <li><span><b>Kommentar</b>Jede Person schreibt einen eigenen Kommentar: klare These, Urteil nach Kriterien, ein ernst genommenes Gegenargument, eindeutiges Ergebnis. Eure Urteile dürfen verschieden ausfallen.<small>jede Person einzeln</small></span></li>
+    <li><span><b>Quellenverzeichnis und KI-Erklärung</b>Alle Quellen mit Datum, darunter eine Primärquelle (Ministerium, Rentenversicherung oder Bundestag) und Quellen mit unterschiedlicher Interessenlage.<small>Team</small></span></li>
+  </ol>
+  <p class="note">Über jedem Beitrag steht der Name der Autorin oder des Autors. So kann jede Leistung einzeln bewertet werden.</p>
+
+  <h3>Ressorts</h3>
+  <ul>
+    <li>Rentenalter und Lebenserwartung</li>
+    <li>Rente nach 45 Jahren</li>
+    <li>Kapitalrente und Frühstart-Rente</li>
+    <li>Rentenniveau, Haltelinie und Steuergeld</li>
+    <li>Wer zahlt ein? Selbstständige, Minijobs, Beamte</li>
+  </ul>
+
+  <h3>Form und Abgabe</h3>
+  <ul>
+    <li>Newsletter im A4-Format, gestaltet mit einem Programm eurer Wahl (zum Beispiel Canva, Word, Pages, Google Docs), abgegeben als PDF.</li>
+    <li>Der Beispiel-Newsletter „Klima-Kompass“ zeigt, wie die Bausteine aussehen können. Übernehmt den Aufbau, nicht die Formulierungen.</li>
+    <li><b>KI:</b> KI-Werkzeuge dürft ihr zur Ideensuche und zum Korrekturlesen nutzen, eure Texte schreibt ihr selbst. Jede Nutzung gebt ihr in der KI-Erklärung an. Fakten prüft ihr immer an der Originalquelle.</li>
+    <li><b>Kolloquium:</b> Nach der Abgabe sprecht ihr einzeln kurz mit eurer Lehrkraft über euren Kommentar und eure Recherche.</li>
+  </ul>
+  <div class="fill"><div>Abgabe bis:</div><div>Kolloquium am:</div><div>Team:</div></div>
+
+  <h3>Ablauf</h3>
+  <ol class="phases">
+    <li><b>Einstieg</b>Klimapolitik als Fall: Prüfraster Effizienz und Gerechtigkeit</li>
+    <li><b>Grundlagen</b>Umlageverfahren, Generationenvertrag, Probleme</li>
+    <li><b>Recherche</b>Reformstand, Ressort, Positionen, Gespräch</li>
+    <li><b>Redaktionskonferenz</b>Entwürfe tauschen, Feedback mit dem Raster</li>
+    <li><b>Abgabe und Kolloquium</b></li>
+  </ol>
+
+  <h2 class="pb">Bewertungsraster</h2>
+  <p class="note">Ein Bogen pro Person. <span class="ind">einzeln</span> bewertet die Beiträge, die die Person namentlich verantwortet; <span class="ind">Team</span> gilt für beide gleich.</p>
+  <div class="fill"><div>Name:</div><div>Ressort:</div></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Kriterium</th><th>voll erfüllt</th><th>überwiegend</th><th>teilweise</th><th>kaum</th><th>BE</th></tr></thead>
+    <tbody>
+      <tr><td>Fachliche Richtigkeit und Aktualität<br><span class="ind">einzeln</span></td>
+        <td><span class="lvl">10–9</span>Alle Angaben korrekt und auf aktuellem, datiertem Stand; Fachbegriffe sicher verwendet.</td>
+        <td><span class="lvl">8–6</span>Überwiegend korrekt, kleinere Ungenauigkeiten.</td>
+        <td><span class="lvl">5–3</span>Mehrere Fehler oder veralteter Stand.</td>
+        <td><span class="lvl">2–0</span>Grobe Fehler, Stand unklar.</td>
+        <td class="be">/ 10</td></tr>
+      <tr><td>Analyse nach Effizienz und Gerechtigkeit<br><span class="ind">einzeln</span></td>
+        <td><span class="lvl">10–9</span>Zusammenhänge erklärt, Kriterien gezielt angewendet, Zielkonflikte erkannt.</td>
+        <td><span class="lvl">8–6</span>Kriterien angewendet, Zusammenhänge teilweise.</td>
+        <td><span class="lvl">5–3</span>Überwiegend Aufzählung, Kriterien kaum genutzt.</td>
+        <td><span class="lvl">2–0</span>Keine erkennbare Analyse.</td>
+        <td class="be">/ 10</td></tr>
+      <tr><td>Kommentar und Urteil<br><span class="ind">einzeln</span></td>
+        <td><span class="lvl">6–5</span>Klare These, Urteil nach mehreren Kriterien, Gegenargument abgewogen, eindeutiges Ergebnis.</td>
+        <td><span class="lvl">4–3</span>Urteil begründet, Abwägung oder Gegenargument schwach.</td>
+        <td><span class="lvl">2–1</span>Meinung ohne Kriterien.</td>
+        <td><span class="lvl">0</span>Kein Urteil.</td>
+        <td class="be">/ 6</td></tr>
+      <tr><td>Kolloquium<br><span class="ind">einzeln</span></td>
+        <td><span class="lvl">4</span>Erklärt Recherche und Urteil sicher und verteidigt es auf Nachfrage.</td>
+        <td><span class="lvl">3</span>Erklärt sicher, bei Nachfragen unsicher.</td>
+        <td><span class="lvl">2–1</span>Kann Teile des eigenen Beitrags nicht erklären.</td>
+        <td><span class="lvl">0</span>Eigenständigkeit nicht erkennbar.</td>
+        <td class="be">/ 4</td></tr>
+      <tr><td>Quellenarbeit und KI-Erklärung<br><span class="ind">Team</span></td>
+        <td><span class="lvl">5</span>Alle Quellen datiert, Primärquelle, unterschiedliche Interessen, Belege im Text, KI-Erklärung vollständig.</td>
+        <td><span class="lvl">4–3</span>Weitgehend vollständig, kleine Lücken.</td>
+        <td><span class="lvl">2–1</span>Einseitige oder undatierte Quellen.</td>
+        <td><span class="lvl">0</span>Keine nachvollziehbaren Quellen.</td>
+        <td class="be">/ 5</td></tr>
+      <tr><td>Grafik, Gestaltung und Leserbezug<br><span class="ind">Team</span></td>
+        <td><span class="lvl">5</span>Eigene, korrekte Grafik mit Quelle und Unterscheidung von Daten und Prognosen; übersichtlich, für Gleichaltrige verständlich; echtes Gespräch.</td>
+        <td><span class="lvl">4–3</span>Gelungen mit kleinen Schwächen.</td>
+        <td><span class="lvl">2–1</span>Grafik fehlerhaft oder unübersichtlich, Leserbezug schwach.</td>
+        <td><span class="lvl">0</span>Bausteine fehlen.</td>
+        <td class="be">/ 5</td></tr>
+      <tr class="sum"><td>Summe</td><td colspan="4"></td><td class="be">/ 40</td></tr>
+    </tbody>
+  </table></div>
+  <div class="fill"><div>Note:</div><div>Bemerkung:</div></div>
+</main>
+</body>
+</html>
