@@ -87,7 +87,22 @@ a{color:var(--accent)}
   .paper{box-shadow:none;margin:0;padding:0;max-width:none}
   .grid{grid-template-columns:2fr 1fr}.grid2{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}
   .cols{column-count:2}
-  section,article,.box{break-inside:avoid}
+  body{font-size:9.6pt;line-height:1.45}
+  .paper{background:#fff}
+  .mast h1{font-size:40pt}.mast{margin-bottom:10px}
+  h2{font-size:17pt}.comment h2{font-size:16pt}h3{font-size:12pt}
+  .dek{font-size:10.5pt}
+  .rule{margin:12px 0 10px}
+  .grid,.grid2{gap:16px}
+  .cols{column-gap:16px}
+  .three{gap:10px;margin:8px 0}
+  .procon div{padding:8px 10px;font-size:8.8pt}
+  .bignum{font-size:30pt}
+  svg.chart{max-width:100%}
+  .box,article,.procon div,.gloss,h2,h3,.by{break-inside:avoid}
+  h2,h3,.by,.bz,.hint{break-after:avoid}
+  .src{font-size:8.4pt}
+  .brk{break-before:page}
   a{color:#000;text-decoration:none}
 }
 </style>
@@ -143,7 +158,7 @@ a{color:var(--accent)}
 
   <hr class="rule">
 
-  <section>
+  <section class="brk">
     <span class="bz">Baustein 2 · Erklärstück</span>
     <div class="hint"><b>Darauf kommt es an:</b> ein Alltagsbeispiel macht das Prinzip verständlich, Fachbegriffe werden erklärt, der Bezug zur echten Politik ist hergestellt.</div>
     <p class="by">Erklärt · Lena M.</p>
@@ -250,7 +265,7 @@ a{color:var(--accent)}
   var btn = document.getElementById("toggle"), on = true;
   try { on = localStorage.getItem("kur:bz") !== "0"; } catch (e) { }
   function set(v) { on = v; document.body.classList.toggle("plain", !v); btn.setAttribute("aria-pressed", v); try { localStorage.setItem("kur:bz", v ? "1" : "0"); } catch (e) { } }
-  set(on);
+  if (/[?&]plain/.test(location.search)) { on = false; document.body.classList.add("plain"); btn.setAttribute("aria-pressed", "false"); } else set(on);
   btn.addEventListener("click", function () { set(!on); });
 })();
 </script>
